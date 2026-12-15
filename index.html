@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Matokeo (The Results): A Kenyan second-chance romance</title>
+<meta name="description" content="She became a doctor on the marks that should have been his. Now she needs his boat to save anyone.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Lora:ital,wght@1,500;1,600&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#2A0F1A;--bur:#4A1424;--cream:#FFF3E6;--body:#EADBCB;--gold:#E8A24A;--rose:#C98B7A;
+--serif:"Playfair Display",Georgia,"Times New Roman",serif;--soft:"Lora",Georgia,"Times New Roman",serif;--sans:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--body);font:400 1.0625rem/1.7 var(--sans);overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom)}
+img{max-width:100%;display:block}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* HERO */
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:92vh;min-height:92svh;display:grid;place-items:center;text-align:center;padding:5rem 1.25rem 4rem;
+background:radial-gradient(120% 80% at 50% 100%,#c2602f 0%,#7a2438 38%,#2A0F1A 75%)}
+.hero::before{content:"";position:absolute;inset:-12% 0;z-index:-2;background:var(--hero-img,url("images/hero.jpg")) center/cover no-repeat;transform:translateY(var(--py,0px))}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(42,15,26,.5) 0%,rgba(42,15,26,.78) 70%,#2A0F1A 100%)}
+.hero h1{font:700 clamp(2.1rem,6vw,4.2rem)/1.18 var(--serif);color:var(--cream);max-width:18ch;margin:0 auto;text-wrap:balance}
+.hero h2{font:italic 500 clamp(1.2rem,3vw,1.8rem)/1.45 var(--soft);color:var(--cream);margin:1.4rem auto 0;max-width:26ch;text-wrap:balance}
+.tag{display:inline-flex;align-items:center;gap:.9rem;margin-top:2rem;color:var(--rose);font-size:.95rem;letter-spacing:.06em}
+.tag::before,.tag::after{content:"";width:2.2rem;height:1px;background:var(--rose)}
+.hero>div>*{opacity:0;transform:translateY(18px);animation:up .9s cubic-bezier(.2,.7,.2,1) forwards}
+.hero h2{animation-delay:.25s}.hero .tag{animation-delay:.5s}
+@keyframes up{to{opacity:1;transform:none}}
+
+/* BOOK + ABOUT */
+.sec{padding:clamp(3.5rem,9vw,7rem) 0}
+.book{background:var(--bg)}
+.book .wrap{display:grid;grid-template-columns:minmax(220px,.8fr) 1.2fr;gap:clamp(2rem,6vw,5rem);align-items:center}
+.cover{position:relative;width:min(100%,380px);margin-inline:auto;aspect-ratio:2/3;border-radius:6px;background:var(--bur);
+box-shadow:0 30px 80px rgba(232,162,74,.22),0 12px 30px rgba(0,0,0,.5);transform:translateY(var(--cy,0px))}
+.cover img{width:100%;height:100%;object-fit:cover;border-radius:6px}
+.ph{display:grid;place-items:center;text-align:center;padding:1rem;color:var(--rose);font-size:.85rem;background:repeating-linear-gradient(135deg,rgba(201,139,122,.08) 0 10px,transparent 10px 20px);border:1px dashed var(--rose);border-radius:6px;width:100%;height:100%}
+.about .lead{font:italic 500 clamp(1.25rem,2.6vw,1.65rem)/1.5 var(--soft);color:var(--cream);margin-bottom:1.5rem}
+.about p{margin-bottom:1rem;max-width:56ch}
+.about .quote{margin:1.8rem 0;padding-left:1.2rem;border-left:2px solid var(--rose);color:var(--cream);font:italic 500 1.2rem/1.65 var(--soft)}
+
+/* BUTTONS */
+.buy{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;width:min(100%,420px);min-height:60px;padding:.9rem 1.5rem;border-radius:14px;background:var(--gold);color:var(--bg);text-decoration:none;font-weight:700;font-size:1.15rem;
+box-shadow:0 10px 30px rgba(232,162,74,.28);transition:transform .2s,box-shadow .2s,filter .2s}
+.buy small{font-weight:500;font-size:.82rem;opacity:.85}
+.buy:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(232,162,74,.4);filter:brightness(1.05)}
+.buy:active{transform:scale(.98)}
+.read{display:inline-block;margin-top:1rem;color:var(--rose);font-weight:500;text-underline-offset:4px}
+.read:hover{color:var(--cream)}
+.center{text-align:center}.center .buy{margin-inline:auto}
+
+/* CHAPTER VIEWER */
+.chapter{background:var(--bur)}
+.chapter h2,.reviews h2{font:700 clamp(1.8rem,4.5vw,3rem)/1.15 var(--serif);color:var(--cream);text-align:center}
+.chapter .sub,.reviews .sub{text-align:center;color:var(--rose);margin:.6rem 0 2.5rem}
+.stage{perspective:1600px}
+.spread{display:flex;justify-content:center;max-width:960px;margin-inline:auto;position:relative;filter:drop-shadow(0 24px 40px rgba(0,0,0,.55))}
+.spread.turn{animation:turn .55s ease}
+@keyframes turn{from{opacity:0;transform:rotateY(-10deg) translateX(24px)}to{opacity:1;transform:none}}
+.page{flex:1 1 0;max-width:480px;aspect-ratio:3/4;background:#f6ecdc;display:grid;place-items:center;overflow:hidden}
+.page img{width:100%;height:100%;object-fit:contain}
+.page:first-child{border-radius:6px 0 0 6px}.page:last-child{border-radius:0 6px 6px 0}
+.page:only-child{border-radius:6px}
+.spread.two::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:44px;transform:translateX(-50%);pointer-events:none;
+background:linear-gradient(90deg,transparent,rgba(60,30,20,.38) 46%,rgba(60,30,20,.5) 50%,rgba(60,30,20,.38) 54%,transparent)}
+.page .ph{color:#8a5a4a;border-radius:0}
+.ctrl{display:flex;align-items:center;justify-content:center;gap:1.2rem;margin:1.8rem 0 2.2rem;color:var(--body);font-size:.95rem}
+.ctrl button{min-width:52px;min-height:52px;border-radius:50%;border:1px solid var(--rose);background:transparent;color:var(--cream);font-size:1.3rem;cursor:pointer;transition:background .2s}
+.ctrl button:hover:not(:disabled){background:rgba(201,139,122,.2)}
+.ctrl button:disabled{opacity:.35;cursor:default}
+
+/* REVIEWS */
+.reviews{background:var(--bg)}
+.grid{columns:3 260px;column-gap:1.2rem}
+.grid figure{break-inside:avoid;margin-bottom:1.2rem;border-radius:12px;overflow:hidden;background:var(--bur);cursor:zoom-in;border:1px solid rgba(201,139,122,.25)}
+.grid figure .ph{min-height:200px}
+.lb{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:rgba(20,6,12,.92);padding:1.2rem;cursor:zoom-out}
+.lb.on{display:grid}.lb img{max-height:92vh;border-radius:10px}
+
+/* PRICE TIMER */
+.timer{margin:0 auto 1.4rem;text-align:center;color:var(--cream);max-width:420px}
+.timer .lbl{font-size:.95rem;color:var(--cream);margin-bottom:.7rem}
+.timer .lbl b{color:var(--gold);font-size:1.1rem}
+.timer .lbl s{opacity:.6}
+.timer .clock{display:flex;justify-content:center;gap:.6rem}
+.timer .u{min-width:64px;padding:.5rem .4rem;border:1px solid var(--rose);border-radius:10px;background:rgba(74,20,36,.6)}
+.timer .u b{display:block;font:700 1.5rem/1.1 var(--serif)}
+.timer .u span{font-size:.7rem;color:var(--rose);text-transform:uppercase;letter-spacing:.08em}
+.timer .ends{margin-top:.8rem;font-size:.88rem;color:var(--rose)}
+.timer .ends strong{color:var(--cream);font-weight:700}
+.final .timer{margin-top:0}
+/* FINAL */
+.final{background:var(--bur);text-align:center}
+.final p.big{font:italic 500 clamp(1.45rem,3.6vw,2.2rem)/1.4 var(--soft);color:var(--cream);max-width:24ch;margin:0 auto 2rem}
+footer{padding:2rem 1.25rem calc(2rem + env(safe-area-inset-bottom));text-align:center;color:var(--rose);font-size:.9rem}
+
+/* COPY BOX */
+.box{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:rgba(20,6,12,.85);padding:1.2rem}
+.box.on{display:grid}
+.panel{width:min(460px,100%);background:var(--bur);border:1px solid var(--rose);border-radius:16px;padding:1.6rem;text-align:center;color:var(--cream)}
+.panel p{margin-bottom:1.1rem}
+.panel input{width:100%;padding:.9rem;border-radius:10px;border:1px solid var(--rose);background:var(--bg);color:var(--cream);font:inherit;font-size:.95rem;margin-bottom:.9rem}
+.panel .buy{min-height:52px;border:0;cursor:pointer;font:inherit;font-weight:700}
+.panel .x{display:block;margin:1rem auto 0;background:none;border:0;color:var(--rose);cursor:pointer;font:inherit;padding:.5rem}
+
+/* COPY BOX LOADER */
+.load{padding:.6rem 0 .2rem}
+.load p{margin:1.1rem 0 0}
+.spin{display:block;width:44px;height:44px;margin:0 auto;border-radius:50%;border:3px solid rgba(201,139,122,.3);border-top-color:var(--gold);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.panel [hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.spin{animation-duration:2.4s}}
+
+/* SCROLL REVEAL */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:820px){
+.book .wrap{grid-template-columns:1fr;text-align:center}
+.cover{width:min(78%,320px)}
+.about p,.about .quote{margin-inline:auto;text-align:left}
+.about .buy{margin-inline:auto}
+}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+.hero>div>*,.rv{opacity:1;transform:none;animation:none;transition:none}
+.spread.turn{animation:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero" id="hero">
+  <div>
+    <h1>She became a doctor on the marks that should have been his.</h1>
+    <h2>Now she needs his boat to save anyone.</h2>
+    <p class="tag">A Kenyan second-chance romance on Lake Victoria</p>
+  </div>
+</header>
+
+<section class="sec book" id="book">
+  <div class="wrap">
+    <div class="cover rv" id="cover"><img src="image/Matokeo_ Sunset Embrace (1).png" alt="Matokeo (The Results) book cover" data-ph="Add your cover at images/cover.jpg"></div>
+    <div class="about rv" style="--d:.15s">
+      <p class="lead">A slow-burn second-chance romance about guilt, forgiveness, and the love that survives the truth.</p>
+      <p>Ten years ago, Njeri bought a leaked KCSE paper. Baraka took the blame.</p>
+      <p>He lost his scholarship. She became a doctor.</p>
+      <p>Now she's posted to a clinic on a lake island, and the only way to reach her patients is the boat ambulance he runs.</p>
+      <p>Matokeo means both "results" and "consequences." She's about to learn the difference.</p>
+      <p class="quote">You'll ache for them, root for them, and stay up past midnight to find out if forgiveness is enough.</p>
+      <div class="timer" hidden>
+        <p class="lbl"></p>
+        <div class="clock">
+          <div class="u"><b data-u="d">00</b><span>Days</span></div>
+          <div class="u"><b data-u="h">00</b><span>Hrs</span></div>
+          <div class="u"><b data-u="m">00</b><span>Min</span></div>
+          <div class="u"><b data-u="s">00</b><span>Sec</span></div>
+        </div>
+        <p class="ends"></p>
+      </div>
+      <a class="buy" href="#" data-buy><span>Get the Book, <span class="price">KSh 120</span></span><small>PDF ebook &middot; Instant download after M-Pesa payment</small></a>
+      <a class="read" href="#chapter">Read Chapter 1 free ↓</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec chapter" id="chapter">
+  <div class="wrap">
+    <h2 class="rv">Start reading</h2>
+    <p class="sub rv">Chapter 1, free</p>
+    <div class="stage rv"><div class="spread" id="spread" aria-live="polite"></div></div>
+    <div class="ctrl rv">
+      <button id="prev" aria-label="Previous pages">‹</button>
+      <span id="count"></span>
+      <button id="next" aria-label="Next pages">›</button>
+    </div>
+    <div class="center rv"><a class="buy" href="#" data-buy><span>Keep reading, <span class="price">KSh 120</span></span><small>PDF ebook &middot; Instant download after M-Pesa payment</small></a></div>
+  </div>
+</section>
+
+<section class="sec reviews" id="reviews">
+  <div class="wrap">
+    <h2 class="rv">What readers are saying</h2>
+    <p class="sub rv">Readers on Instagram and TikTok are saying...</p>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="sec final">
+  <div class="wrap rv">
+    <p class="big">Everyone remembers their results day. This is the one you won't forget.</p>
+    <div class="center"><div class="timer" hidden>
+      <p class="lbl"></p>
+      <div class="clock">
+        <div class="u"><b data-u="d">00</b><span>Days</span></div>
+        <div class="u"><b data-u="h">00</b><span>Hrs</span></div>
+        <div class="u"><b data-u="m">00</b><span>Min</span></div>
+        <div class="u"><b data-u="s">00</b><span>Sec</span></div>
+      </div>
+      <p class="ends"></p>
+    </div>
+    <a class="buy" href="#" data-buy><span>Get the Book, <span class="price">KSh 120</span></span><small>PDF ebook &middot; Instant download after M-Pesa payment</small></a></div>
+  </div>
+</section>
+
+<footer id="foot"></footer>
+
+<div class="lb" id="lb"><img alt="Reader review"></div>
+
+<div class="box" id="box" role="dialog" aria-modal="true" aria-labelledby="boxT">
+  <div class="panel">
+    <div class="load" id="load" role="status" aria-live="polite" hidden>
+      <span class="spin" aria-hidden="true"></span>
+      <p>Preparing your secure checkout...</p>
+    </div>
+    <div id="boxBody" hidden>
+      <p id="boxT">For a secure M-Pesa payment, open this link in your browser (Chrome or Safari). Copy it below and paste it into the address bar.</p>
+      <input id="boxLink" readonly aria-label="Link to copy">
+      <button class="buy" id="copy" type="button">Copy</button>
+    </div>
+    <button class="x" id="close" type="button">Close</button>
+  </div>
+</div>
+
+<script>
+/* ===== EDIT THIS BLOCK ===== */
+const CONFIG = {
+  salesUrl: "https://selar.com/3133ag9739",   // where every buy button goes
+  author: "Zuri Kamau",
+  heroImage: "image/background.png",              // the heading background image
+  // Put your images in these folders, or edit the lists. Pages show in this order.
+  chapterPages: ["image/image1.jpg","image/image2.jpg","image/image3.jpg","image/image4.jpg"],
+  reviews: ["image/proof1.png","image/proof2.png","image/proof3.png"],
+  showPlaceholders: true,          // set to false before publishing: missing images are then hidden
+  androidIntent: true,             // Android: open the link in Chrome, out of in-app browsers
+  copyBoxOnAllNonAndroid: false,   // true = show the copy-link box to every non-Android visitor
+
+
+
+
+
+/////  CHANGE TIME
+
+
+
+  priceEndsAt: "2026-12-16T23:59:00+03:00",  // price deadline, Kenya time (UTC+3). CHANGE THIS DATE if you want
+  newPrice: "KSh 120",             // launch price (must match Selar until the deadline)
+  oldPrice: "KSh 300"              // price after the deadline (change it on Selar when the timer ends)
+};
+/* =========================== */
+
+const $ = s => document.querySelector(s);
+document.getElementById("foot").textContent = "By " + CONFIG.author;
+
+/* hero background image (quoted so spaces and brackets in file names work) */
+(function(){
+  const hero = document.getElementById("hero"), src = CONFIG.heroImage, t = new Image();
+  hero.style.setProperty("--hero-img", 'url("' + src.replace(/"/g, "%22") + '")');
+  t.onerror = () => { if (CONFIG.showPlaceholders){
+    const n = document.createElement("p");
+    n.style.cssText = "position:absolute;left:0;right:0;bottom:.8rem;font-size:.8rem;color:#C98B7A";
+    n.textContent = "Hero image not found: " + src + " (check the file name, extension and folder)";
+    hero.appendChild(n); } };
+  t.src = src;
+})();
+
+/* image fallback: placeholder while building, hidden once showPlaceholders is false */
+function bad(img){
+  const host = img.parentElement;
+  if (CONFIG.showPlaceholders){
+    const d = document.createElement("div"); d.className = "ph";
+    d.textContent = img.dataset.ph || "Image not found: " + img.getAttribute("src");
+    img.replaceWith(d);
+  } else if (host.matches("figure,.page")) { host.remove(); }
+  else img.remove();
+}
+function mk(src, alt, ph){
+  const i = new Image(); i.src = src; i.alt = alt; i.loading = "lazy"; if (ph) i.dataset.ph = ph;
+  i.addEventListener("error", () => bad(i)); return i;
+}
+document.querySelectorAll("img[data-ph]").forEach(i => i.addEventListener("error", () => bad(i)));
+
+/* book-style chapter viewer */
+const pages = CONFIG.chapterPages, spread = $("#spread");
+let at = 0;
+const per = () => matchMedia("(min-width:900px)").matches ? 2 : 1;
+function draw(animate){
+  const n = per(); at = Math.floor(at / n) * n;
+  spread.innerHTML = ""; spread.classList.toggle("two", n === 2);
+  for (let k = at; k < Math.min(at + n, pages.length); k++){
+    const p = document.createElement("div"); p.className = "page";
+    p.appendChild(mk(pages[k], "Chapter 1, page " + (k + 1), "Chapter 1, page " + (k + 1) + "\n" + pages[k]));
+    spread.appendChild(p);
+  }
+  const end = Math.min(at + n, pages.length);
+  $("#count").textContent = (n === 2 && end - at > 1 ? "Pages " + (at + 1) + "-" + end : "Page " + (at + 1)) + " of " + pages.length;
+  $("#prev").disabled = at === 0; $("#next").disabled = at + n >= pages.length;
+  if (animate){ spread.classList.remove("turn"); void spread.offsetWidth; spread.classList.add("turn"); }
+}
+$("#next").onclick = () => { at += per(); draw(true); };
+$("#prev").onclick = () => { at -= per(); draw(true); };
+let sx = 0;
+spread.addEventListener("touchstart", e => sx = e.touches[0].clientX, {passive:true});
+spread.addEventListener("touchend", e => {
+  const dx = e.changedTouches[0].clientX - sx;
+  if (Math.abs(dx) > 50){ if (dx < 0 && !$("#next").disabled) $("#next").click(); if (dx > 0 && !$("#prev").disabled) $("#prev").click(); }
+});
+addEventListener("resize", () => draw(false));
+draw(false);
+
+/* reviews gallery + lightbox */
+const grid = $("#grid"), lb = $("#lb");
+CONFIG.reviews.forEach((src, k) => {
+  const f = document.createElement("figure"); f.className = "rv"; f.style.setProperty("--d", (k % 3) * .12 + "s");
+  f.appendChild(mk(src, "Reader review " + (k + 1), "Add review screenshot\n" + src));
+  f.addEventListener("click", () => { const im = f.querySelector("img"); if (im){ lb.querySelector("img").src = im.src; lb.classList.add("on"); } });
+  grid.appendChild(f);
+});
+lb.onclick = () => lb.classList.remove("on");
+
+/* buy buttons: Android goes to Chrome, in-app iPhone browsers get a copy-link box */
+const ua = navigator.userAgent;
+const isAndroid = /Android/i.test(ua);
+const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const inApp = /FBAN|FBAV|FB_IAB|Instagram|TikTok|musical_ly|Bytedance|Snapchat|LinkedInApp|Line\/|Twitter/i.test(ua) || (isIOS && !/Safari/i.test(ua));
+const box = $("#box");
+let boxTimer;
+function openBox(){
+  clearTimeout(boxTimer);
+  $("#boxLink").value = CONFIG.salesUrl; $("#copy").textContent = "Copy";
+  $("#load").hidden = false; $("#boxBody").hidden = true;
+  box.classList.add("on");
+  boxTimer = setTimeout(() => {
+    if (!box.classList.contains("on")) return;
+    $("#load").hidden = true; $("#boxBody").hidden = false; $("#copy").focus();
+  }, 2500);
+}
+function goBuy(){
+  const u = CONFIG.salesUrl;
+  if (isAndroid && CONFIG.androidIntent){
+    const p = new URL(u);
+    location.href = "intent://" + p.host + p.pathname + p.search + "#Intent;scheme=" + p.protocol.replace(":", "") +
+      ";package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(u) + ";end";
+  } else if (!isAndroid && (inApp || CONFIG.copyBoxOnAllNonAndroid)) openBox();
+  else window.open(u, "_blank", "noopener");
+}
+document.querySelectorAll("[data-buy]").forEach(a => { a.href = CONFIG.salesUrl; a.addEventListener("click", e => { e.preventDefault(); goBuy(); }); });
+$("#copy").onclick = async () => {
+  const inp = $("#boxLink");
+  try { await navigator.clipboard.writeText(inp.value); }
+  catch (_) { inp.select(); inp.setSelectionRange(0, 999); document.execCommand("copy"); }
+  $("#copy").textContent = "Copied";
+};
+$("#close").onclick = () => box.classList.remove("on");
+box.onclick = e => { if (e.target === box) box.classList.remove("on"); };
+addEventListener("keydown", e => { if (e.key === "Escape"){ box.classList.remove("on"); lb.classList.remove("on"); } });
+
+/* scroll animation: reveals + soft parallax on hero and cover */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.12});
+document.querySelectorAll(".rv").forEach(el => io.observe(el));
+if (!matchMedia("(prefers-reduced-motion:reduce)").matches){
+  const hero = $("#hero"), cover = $("#cover"); let tick = false;
+  addEventListener("scroll", () => {
+    if (tick) return; tick = true;
+    requestAnimationFrame(() => {
+      const y = scrollY;
+      hero.style.setProperty("--py", Math.min(y * .2, hero.offsetHeight * .1) + "px");
+      const r = cover.parentElement.getBoundingClientRect();
+      cover.style.setProperty("--cy", Math.max(-18, Math.min(18, r.top * -.03)) + "px");
+      tick = false;
+    });
+  }, {passive:true});
+}
+
+/* real countdown to a fixed deadline (same time left for every visitor) */
+(function(){
+  const end = new Date(CONFIG.priceEndsAt).getTime();
+  if (isNaN(end)) return;
+  const timers = document.querySelectorAll(".timer");
+  const prices = document.querySelectorAll(".price");
+  const pad = n => String(n).padStart(2, "0");
+  const when = new Intl.DateTimeFormat("en-GB", {timeZone:"Africa/Nairobi", weekday:"long", day:"numeric", month:"long", year:"numeric", hour:"numeric", minute:"2-digit", hour12:true}).format(new Date(end));
+  function tick(){
+    const left = end - Date.now();
+    if (left <= 0){
+      timers.forEach(t => {
+        t.querySelector(".lbl").innerHTML = "The launch price has ended. The book is now <b>" + CONFIG.oldPrice + "</b>.";
+        t.querySelector(".clock").style.display = "none";
+        t.querySelector(".ends").textContent = "Launch price ended on " + when + " (Kenya time).";
+      });
+      prices.forEach(p => p.textContent = CONFIG.oldPrice);
+      return false;
+    }
+    const v = {d: Math.floor(left / 864e5), h: Math.floor(left / 36e5) % 24, m: Math.floor(left / 6e4) % 60, s: Math.floor(left / 1e3) % 60};
+    timers.forEach(t => {
+      t.querySelector(".lbl").innerHTML = "Launch price <b>" + CONFIG.newPrice + "</b> <s>" + CONFIG.oldPrice + "</s> ends in:";
+      t.querySelector(".ends").innerHTML = "Price goes up to " + CONFIG.oldPrice + " on <strong>" + when + "</strong> (Kenya time).";
+      Object.keys(v).forEach(k => t.querySelector('[data-u="' + k + '"]').textContent = pad(v[k]));
+      t.hidden = false;
+    });
+    return true;
+  }
+  if (tick()){ const id = setInterval(() => { if (!tick()) clearInterval(id); }, 1000); }
+  else timers.forEach(t => t.hidden = false);
+})();
+</script>
+</body>
+</html>
